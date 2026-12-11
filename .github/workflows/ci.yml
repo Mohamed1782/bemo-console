@@ -1,0 +1,52 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  firmware-atmega32a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc binutils-avr
+      - name: Build all three display profiles
+        working-directory: firmware/atmega32a
+        run: |
+          for p in 1 2 3; do make clean && make PROFILE=$p || exit 1; done
+          make clean && make
+      - name: Pre-built hex matches the sources
+        run: cmp firmware/atmega32a/bemo.hex releases/bemo_atmega32a.hex
+      - uses: actions/upload-artifact@v4
+        with: { name: bemo_atmega32a.hex, path: firmware/atmega32a/bemo.hex }
+
+  game-logic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh firmware/atmega32a/tests/run.sh
+
+  firmware-nano:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:nano
+          sketch-paths: firmware/arduino-nano/BEMO_Nano
+
+  case-cad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install cadquery trimesh numpy
+      - name: Build the case and require zero interference
+        working-directory: cad
+        run: |
+          python case.py
+          python - <<'PY'
+          import json, trimesh, glob
+          bad = {k: v for k, v in json.load(open("report.json"))["interference_mm3"].items() if v > 0.001}
+          assert not bad, bad
+          for f in glob.glob("stl/[!P]*.stl"):
+              assert trimesh.load(f).is_watertight, f
+          PY

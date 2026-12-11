@@ -1,0 +1,12 @@
+# build output
+*.elf
+*.o
+*.map
+firmware/atmega32a/bemo.hex
+# python / editors / OS
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db

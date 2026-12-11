@@ -1,0 +1,85 @@
+{
+ "outer_mm": [
+  83.2,
+  103.2
+ ],
+ "total_height_mm": 32.5,
+ "Z_levels": {
+  "floor": 2.4,
+  "board_bottom": 6.4,
+  "board_top": 8.0,
+  "split": 10.0,
+  "face": 20.8,
+  "bezel_top": 32.5
+ },
+ "screw": "M2.5 x 14 mm pan head, 4 pcs",
+ "interference_mm3": {
+  "case_vs_board": 0.0,
+  "case_vs_caps": 0.0,
+  "case_vs_display": 0.0,
+  "case_vs_battery": 0.0,
+  "case_vs_charger": 0.0,
+  "case_vs_buzzers": 0.0,
+  "back_vs_front": 0.0,
+  "bezel_vs_front": 0.0,
+  "bezel_vs_back": 0.0
+ },
+ "volumes_cm3": {
+  "back_shell": 28.53,
+  "front_shell": 22.05,
+  "bezel": 4.69,
+  "coupon": 10.47,
+  "inlay_dpad": 0.13,
+  "inlay_blue": 0.06,
+  "inlay_triangle": 0.01,
+  "inlay_dot": 0.01,
+  "inlay_slots": 0.02
+ },
+ "bbox_print": {
+  "back_shell": [
+   83.3,
+   103.3,
+   12.0
+  ],
+  "front_shell": [
+   83.3,
+   103.3,
+   12.6
+  ],
+  "bezel": [
+   30.0,
+   52.0,
+   12.9
+  ],
+  "coupon": [
+   86.0,
+   62.0,
+   2.4
+  ],
+  "inlay_dpad": [
+   40.8,
+   33.2,
+   0.5
+  ],
+  "inlay_blue": [
+   26.3,
+   28.8,
+   0.5
+  ],
+  "inlay_triangle": [
+   8.5,
+   7.3,
+   0.5
+  ],
+  "inlay_dot": [
+   4.7,
+   4.7,
+   0.5
+  ],
+  "inlay_slots": [
+   14.7,
+   6.9,
+   0.5
+  ]
+ }
+}
