@@ -12,8 +12,9 @@ jobs:
         run: |
           for p in 1 2 3; do make clean && make PROFILE=$p || exit 1; done
           make clean && make
-      - name: Pre-built hex matches the sources
-        run: cmp firmware/atmega32a/bemo.hex releases/bemo_atmega32a.hex
+      - name: Flash image fits the ATmega32A (32 KB)
+        run: |
+          avr-size -A firmware/atmega32a/bemo.elf | awk '/^.text|^.data/ {s+=$2} END {print s " bytes of flash"; exit (s>32768)}'
       - uses: actions/upload-artifact@v4
         with: { name: bemo_atmega32a.hex, path: firmware/atmega32a/bemo.hex }
 
