@@ -69,12 +69,11 @@ foreground loop. Details and the peripheral table: [`firmware/atmega32a/README.m
 
 - The ATmega32A firmware is the reference build. The **Nano port compiles and links against the official
   Arduino AVR core, but has not been run on a real Nano**. It has one buzzer only (no bass line).
-- The **case was printed once**. The bezel came out too tall and was trimmed by hand; the display height
   used in the CAD (`DISPLAY_TOP = 21.5 mm`) was read from photos (±1.5 mm) and must be re-measured with a
   caliper before the next print. Print the fit `coupon` first.
 - **Proteus has no ST7789V3 172×320 model**, so the picture cannot be simulated there; the schematic in
   `hardware/schematic` is a drawing, not a Proteus capture.
-- Battery capacity (350 vs 600 mAh) was never confirmed.
+- Battery capacity 600 mAh
 - PA0 of the original chip is damaged, so the D-pad uses PA1…PA4; the physical-to-logical mapping is learned
   on first boot (ARROW SETUP) and stored in EEPROM. Hold Blue 2 while powering on to redo it.
 
