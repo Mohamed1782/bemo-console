@@ -9,7 +9,7 @@ bemo.elf: $(SRC) $(HDR)
 	avr-gcc $(CFLAGS) -o $@ $(SRC)
 bemo.hex: bemo.elf
 	avr-objcopy -O ihex -R .eeprom $< $@
-	avr-size -C --mcu=atmega32 $<
+	avr-size --format=avr --mcu=atmega32 $<
 
 flash: bemo.hex
 	avrdude -c usbasp -p m32 -U flash:w:$<:i

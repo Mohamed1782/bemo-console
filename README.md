@@ -8,6 +8,11 @@ D-pad and two blue buttons, plays 8-bit music on a buzzer, and runs three games 
 Space Invaders** — with a separate EEPROM high score for each. It dims after 2 min idle and goes to
 power-down after 5 min (Blue 1 wakes it). Everything is written in C on top of avr-libc, no Arduino.
 
+<p align="center">
+  <img src="docs/images/bemo_menu.jpg" alt="BEMO running the game menu" width="46%">
+  <img src="docs/images/bemo_printed_case.jpg" alt="The printed case, front" width="46%">
+</p>
+
 ```
  BEMO menu --Blue 1--> game --Blue 2--> game menu --Blue 2--> BEMO menu
    UP/DOWN choose        Blue 1 = pause      Blue 1 = new game
@@ -42,6 +47,15 @@ Read [`hardware/PROGRAMMING.md`](hardware/PROGRAMMING.md) first if the programme
 *Arduino Nano*, upload. Wiring is in [`hardware/PINOUT.md`](hardware/PINOUT.md).
 
 **Case**: `cd cad && pip install -r requirements.txt && python case.py && python plates.py` — see [`cad/README.md`](cad/README.md).
+
+## The case
+
+<p align="center">
+  <img src="docs/images/case_render_assembled.png" alt="Case, assembled (CAD render)" width="48%">
+  <img src="docs/images/case_render_exploded.png" alt="Case, exploded: back shell, front shell, bezel (CAD render)" width="48%">
+</p>
+
+Back shell, front shell and a separate bezel, held by four M2.5 screws. More views (sections, X-ray fit) are in [`cad/preview`](cad/preview).
 
 ## Design in one paragraph
 
